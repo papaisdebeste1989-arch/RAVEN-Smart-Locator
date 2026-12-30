@@ -1,174 +1,46 @@
 <!DOCTYPE html>
-<html lang="nl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d12">
-<title>RAVEN — Smart Locator 0.8</title>
+<html lang="nl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d12"><title>RAVEN Smart Locator 0.8.1</title>
 <style>
-:root{--bg:#080c11;--panel:#101820;--panel2:#141f29;--line:#263846;--text:#e8f0f5;--muted:#91a4b2;--cyan:#35d6cf;--purple:#9d7bff;--red:#ff637d;--gold:#e7bd70;--green:#73d6a1}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{margin:0;background:radial-gradient(ellipse at 85% 0%,#182435 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 18px 16px;border-bottom:1px solid var(--line);background:#0b1119}
-.wrap{max-width:1120px;margin:auto}
-.brand{display:flex;align-items:center;gap:13px}.raven{width:46px;height:46px;border:1px solid #32666c;border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:27px;background:#102229}
-h1{font-size:23px;letter-spacing:3px;margin:0;font-weight:800} .sub{font-size:11px;color:var(--muted);letter-spacing:2px}
-.topnote{margin:15px 0 0;color:var(--muted);font-size:12px}
-main{max-width:1120px;margin:auto;padding:20px 16px 60px}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.tab{border:1px solid var(--line);background:#101820;color:var(--muted);padding:11px 16px;border-radius:12px;font-weight:700;cursor:pointer}
-.tab.active{background:#123033;color:var(--cyan);border-color:#287c7a}
-.panel{background:linear-gradient(145deg,#111a23,#0e151d);border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0;box-shadow:0 12px 32px #0003}
-h2{font-size:20px;margin:0 0 5px}h3{font-size:15px;margin:0 0 10px;color:#d9e8ef}
-.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
-label{font-size:12px;color:#b8c8d2;font-weight:700}
-input,textarea,select{width:100%;background:#080f16;color:var(--text);border:1px solid #2a3c4a;border-radius:10px;padding:11px 12px;font:inherit;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #35d6cf20}
-textarea{min-height:92px;resize:vertical}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-button{font:inherit}
-.btn{border:1px solid #2b5157;background:#143034;color:var(--cyan);padding:10px 14px;border-radius:10px;font-weight:750;cursor:pointer}
-.btn:hover{filter:brightness(1.15)}.btn.secondary{background:#18222c;color:#d5e0e7;border-color:#354654}.btn.danger{background:#351923;color:#ff8ca0;border-color:#713344}.btn.purple{background:#241e3d;color:#c3b0ff;border-color:#51417f}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}
-.toolbar input{flex:1;min-width:180px}.toolbar select{width:auto;min-width:145px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.case{border:1px solid #2b3c49;background:#0b131b;border-radius:14px;padding:15px;min-width:0}
-.case h3{font-size:16px;margin-bottom:4px;overflow-wrap:anywhere}
-.meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
-.pill{display:inline-block;border:1px solid #34525a;background:#10272b;color:#8ce4dd;padding:2px 8px;border-radius:99px;font-size:11px}
-.pill.open{border-color:#63528c;background:#211d35;color:#c5b4ff}.pill.closed{border-color:#3d6c55;background:#13291f;color:#9be0b8}
-.empty{border:1px dashed #354653;border-radius:13px;padding:25px;text-align:center;color:var(--muted)}
-.hidden{display:none!important}
-.notice{padding:12px 14px;border-radius:11px;background:#1a2029;border:1px solid #374653;color:#b9c8d1;font-size:12px;margin:12px 0}
-.notice.warn{border-color:#725b34;background:#251f15;color:#e7c98e}
-.detail-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.section-title{border-bottom:1px solid var(--line);padding-bottom:8px;margin:22px 0 10px}
-.status{font-size:12px;color:var(--green);min-height:18px;margin-top:7px}
-footer{max-width:1120px;margin:auto;padding:0 16px 35px;color:#718391;font-size:11px}
-@media(max-width:720px){.grid,.cards{grid-template-columns:1fr}.panel{padding:14px}header{padding:17px 15px}.toolbar select{width:100%}.detail-head{display:block}}
-</style>
-</head>
-<body>
-<header>
- <div class="wrap">
-  <div class="brand"><div class="raven">♜</div><div><h1>RAVEN</h1><div class="sub">SMART LOCATOR · VERSION 0.8</div></div></div>
-  <div class="topnote">Twee gescheiden werkruimtes. Eén overzicht. Jij houdt de controle.</div>
- </div>
-</header>
+:root{--bg:#080c11;--panel:#111a23;--line:#293d4b;--text:#e8f0f5;--muted:#91a4b2;--cyan:#35d6cf;--red:#ff8295;--green:#80dfaa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#182435,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}header{padding:20px 17px;border-bottom:1px solid var(--line);background:#0b1119}.wrap,main,footer{max-width:1000px;margin:auto}.brand{display:flex;gap:12px;align-items:center}.logo{width:45px;height:45px;border:1px solid #32666c;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:26px}h1{margin:0;letter-spacing:3px;font-size:23px}.sub{color:var(--muted);font-size:11px;letter-spacing:2px}main{padding:18px 15px 50px}.tabs,.actions,.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tab,.btn{padding:10px 14px;border:1px solid #31545a;border-radius:10px;background:#143034;color:var(--cyan);font-weight:700;cursor:pointer}.tab{background:#101820;color:var(--muted);border-color:var(--line)}.tab.active{background:#123033;color:var(--cyan)}.btn.secondary{background:#18222c;color:#d5e0e7;border-color:#354654}.btn.danger{background:#351923;color:#ff9bad;border-color:#713344}.panel,.case{background:linear-gradient(145deg,#111a23,#0e151d);border:1px solid var(--line);border-radius:16px;padding:17px;margin:14px 0}.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:1.7px}h2{font-size:20px;margin:5px 0}.muted{color:var(--muted)}.small{font-size:12px}.notice{padding:12px;border:1px solid #725b34;background:#251f15;color:#e7c98e;border-radius:10px;font-size:12px;margin:12px 0}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}label{font-size:12px;font-weight:700;color:#b8c8d2}input,textarea,select{width:100%;padding:12px;background:#080f16;color:var(--text);border:1px solid #2a3c4a;border-radius:10px;font:inherit}textarea{min-height:90px}.grid,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards{margin-top:12px}.case{margin:0;background:#0b131b}.case h3{margin:0 0 5px}.meta{font-size:12px;color:var(--muted)}.pill{display:inline-block;padding:2px 8px;border:1px solid #34525a;border-radius:20px;color:#8ce4dd;font-size:11px;margin:5px 5px 0 0}.empty{padding:22px;border:1px dashed #354653;border-radius:12px;text-align:center;color:var(--muted)}.hidden{display:none!important}.status{font-size:13px;min-height:22px;color:var(--green);margin-top:8px}.bad{color:var(--red)}.section-title{border-bottom:1px solid var(--line);margin:20px 0 10px;padding-bottom:7px}.detailhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.toolbar input{flex:1;min-width:170px}.toolbar select{width:auto;flex:1}footer{padding:0 15px 30px;color:#718391;font-size:11px}@media(max-width:650px){.grid,.cards{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><div class="logo">♜</div><div><h1>RAVEN</h1><div class="sub">SMART LOCATOR · VERSION 0.8.1</div></div></div><p class="muted">Twee gescheiden werkruimtes. Eén overzicht. Jij houdt de controle.</p></div></header>
 <main>
- <nav class="tabs" aria-label="Werkruimtes">
-  <button class="tab" data-tab="personal">♧ Personal</button>
-  <button class="tab active" data-tab="investigator">⌕ Investigator</button>
- </nav>
-
- <section id="personal" class="hidden">
-  <div class="panel">
-   <div class="eyebrow">Raven Personal</div><h2>Jouw veiligheid, jouw keuze.</h2>
-   <p class="muted">Deze werkruimte is momenteel een lokale demo. Je kunt je eigen GPS-locatie opvragen via je browser. Er wordt niets naar een server verstuurd.</p>
-   <div class="actions"><button class="btn" id="locateBtn">Toon mijn huidige locatie</button></div>
-   <p id="locationOutput" class="small muted" aria-live="polite">Locatie nog niet opgevraagd.</p>
-   <div class="notice warn"><b>Demo:</b> SOS, uitnodigingen en live locatie delen zijn nog niet verbonden met een echte dienst. Er wordt geen contact automatisch verwittigd.</div>
-  </div>
- </section>
-
- <section id="investigator">
-  <div class="panel">
-   <div class="eyebrow">Investigator workspace</div>
-   <h2>Dossierbeheer</h2>
-   <p class="muted">Maak dossiers aan, bewaar onderzoeksnotities, beheer bronnen en exporteer een rapport of reservekopie.</p>
-   <div class="notice warn">Privacy: gegevens worden alleen lokaal in deze browser op dit toestel bewaard. Dit is geen beveiligde professionele dossierkluis. Gebruik voorlopig geen gevoelige persoonsgegevens.</div>
-  </div>
-
-  <div class="panel" id="editorPanel">
-   <div class="eyebrow" id="formMode">Nieuw dossier</div>
-   <h2 id="formTitle">Dossier registreren</h2>
-   <form id="caseForm">
-    <input type="hidden" id="caseId">
-    <div class="grid">
-     <div class="field"><label for="caseName">Dossiertitel *</label><input id="caseName" required maxlength="120" placeholder="Bijv. Controle bedrijfsgegevens"></div>
-     <div class="field"><label for="caseType">Type onderzoek</label><select id="caseType"><option>Open bronnen (OSINT)</option><option>Bedrijfsinformatie</option><option>Fraude / spam</option><option>Telefoonnummer</option><option>Ander onderzoek</option></select></div>
-     <div class="field"><label for="caseStatus">Status</label><select id="caseStatus"><option>In behandeling</option><option>Wacht op verificatie</option><option>Afgerond</option></select></div>
-     <div class="field"><label for="caseDate">Startdatum</label><input id="caseDate" type="date"></div>
-    </div>
-    <div class="field"><label for="caseSummary">Korte omschrijving / opdracht</label><textarea id="caseSummary" placeholder="Wat moet onderzocht of nagekeken worden?"></textarea></div>
-    <div class="actions"><button class="btn" type="submit" id="saveBtn">Dossier bewaren</button><button class="btn secondary hidden" type="button" id="cancelEdit">Bewerking annuleren</button></div>
-    <div class="status" id="saveStatus" aria-live="polite"></div>
-   </form>
-  </div>
-
-  <div class="panel">
-   <div class="detail-head"><div><div class="eyebrow">Jouw dossiers</div><h2>Overzicht</h2><div class="muted small" id="caseCount">0 dossiers</div></div>
-    <div class="actions"><button class="btn secondary" id="exportAll">Reservekopie exporteren</button><button class="btn secondary" id="importBtn">Reservekopie importeren</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div>
-   </div>
-   <div class="toolbar"><input id="searchCases" placeholder="Zoek op titel, type of omschrijving…"><select id="filterStatus"><option value="">Alle statussen</option><option>In behandeling</option><option>Wacht op verificatie</option><option>Afgerond</option></select><select id="sortCases"><option value="updated">Laatst gewijzigd</option><option value="created">Nieuwste eerst</option><option value="name">Titel A–Z</option></select></div>
-   <div id="caseList" class="cards"></div>
-  </div>
-
-  <div class="panel hidden" id="detailPanel">
-   <div class="detail-head"><div><div class="eyebrow">Dossierdetails</div><h2 id="detailName"></h2><div id="detailMeta" class="meta"></div></div><div class="actions"><button class="btn secondary" id="editCase">Bewerken</button><button class="btn purple" id="exportReport">Rapport downloaden</button><button class="btn danger" id="deleteCase">Verwijderen</button></div></div>
-   <p id="detailSummary" class="muted"></p>
-   <div class="section-title"><h3>Bevindingen</h3></div>
-   <div class="field"><label for="facts">Bevestigde feiten</label><textarea id="facts" placeholder="Noteer alleen wat met een bron is bevestigd."></textarea></div>
-   <div class="field"><label for="leads">Onbevestigde aanwijzingen</label><textarea id="leads" placeholder="Mogelijke pistes die nog verificatie vragen."></textarea></div>
-   <div class="field"><label for="unknowns">Onbekend / nog te onderzoeken</label><textarea id="unknowns" placeholder="Wat is nog niet vastgesteld?"></textarea></div>
-   <div class="section-title"><h3>Bronnenregister</h3></div>
-   <div class="grid"><div class="field"><label for="sourceTitle">Naam / omschrijving bron</label><input id="sourceTitle" placeholder="Bijv. Officiële bedrijfswebsite"></div><div class="field"><label for="sourceUrl">URL</label><input id="sourceUrl" type="url" placeholder="https://…"></div></div>
-   <div class="grid"><div class="field"><label for="sourceDate">Datum geraadpleegd</label><input id="sourceDate" type="date"></div><div class="field"><label for="sourceReliability">Verificatie</label><select id="sourceReliability"><option>Niet beoordeeld</option><option>Officiële bron</option><option>Onafhankelijk bevestigd</option><option>Onbevestigd</option></select></div></div>
-   <div class="actions"><button class="btn" id="addSource">Bron toevoegen</button></div>
-   <div id="sourceList"></div>
-   <div class="section-title"><h3>Onderzoekslogboek</h3></div>
-   <div class="field"><label for="logEntry">Nieuwe notitie</label><textarea id="logEntry" placeholder="Wat heb je gedaan, vastgesteld of nog nodig?"></textarea></div>
-   <div class="actions"><button class="btn" id="addLog">Notitie toevoegen</button><button class="btn secondary" id="saveDetails">Alle dossiernotities bewaren</button></div>
-   <div id="logList"></div>
-   <div class="status" id="detailStatus" aria-live="polite"></div>
-  </div>
- </section>
-</main>
-<footer>RAVEN Smart Locator 0.8 · Lokale demonstratie · Geen live databank, geen verborgen tracking en geen beveiligde cloudopslag.</footer>
+<nav class="tabs"><button class="tab" data-tab="personal">♧ Personal</button><button class="tab active" data-tab="investigator">⌕ Investigator</button></nav>
+<section id="personal" class="hidden"><div class="panel"><div class="eyebrow">RAVEN PERSONAL</div><h2>Jouw veiligheid, jouw keuze.</h2><p class="muted">Lokale demo. Je eigen GPS-locatie wordt alleen op dit scherm getoond en niet verzonden.</p><button class="btn" id="locate">Toon mijn locatie</button><p id="locOut" class="small muted"></p><div class="notice">SOS, uitnodigingen en live delen zijn nog niet aangesloten op een echte dienst.</div></div></section>
+<section id="investigator"><div class="panel"><div class="eyebrow">INVESTIGATOR WORKSPACE</div><h2>Dossierbeheer</h2><p class="muted">Dossiers, onderzoeksnotities, bronnen en rapporten beheren.</p><div class="notice">Gegevens worden lokaal in deze browser bewaard. Dit is geen beveiligde professionele dossierkluis. Gebruik geen gevoelige persoonsgegevens.</div></div>
+<div class="panel" id="editor"><div class="eyebrow" id="mode">NIEUW DOSSIER</div><h2 id="formHeading">Dossier registreren</h2>
+<div class="field"><label for="name">Dossiertitel *</label><input id="name" maxlength="120" placeholder="Bijv. Controle bedrijfsgegevens" autocomplete="off"></div>
+<div class="grid"><div class="field"><label for="type">Type onderzoek</label><select id="type"><option>Open bronnen (OSINT)</option><option>Bedrijfsinformatie</option><option>Fraude / spam</option><option>Telefoonnummer</option><option>Ander onderzoek</option></select></div><div class="field"><label for="status">Status</label><select id="status"><option>In behandeling</option><option>Wacht op verificatie</option><option>Afgerond</option></select></div></div>
+<div class="field"><label for="date">Startdatum</label><input id="date" type="date"></div><div class="field"><label for="summary">Korte omschrijving / opdracht</label><textarea id="summary" placeholder="Wat moet onderzocht of nagekeken worden?"></textarea></div>
+<div class="actions"><button class="btn" id="save" type="button">Dossier bewaren</button><button class="btn secondary hidden" id="cancel" type="button">Annuleren</button></div><div class="status" id="saveStatus" aria-live="polite"></div></div>
+<div class="panel"><div class="detailhead"><div><div class="eyebrow">JOUW DOSSIERS</div><h2>Overzicht</h2><div class="muted small" id="count">0 dossiers</div></div><div class="actions"><button class="btn secondary" id="backup">Reservekopie exporteren</button><button class="btn secondary" id="chooseImport">Importeren</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></div><div class="toolbar"><input id="search" placeholder="Zoek dossiers…"><select id="filter"><option value="">Alle statussen</option><option>In behandeling</option><option>Wacht op verificatie</option><option>Afgerond</option></select></div><div id="list" class="cards"></div></div>
+<div class="panel hidden" id="detail"><div class="detailhead"><div><div class="eyebrow">DOSSIERDETAILS</div><h2 id="dName"></h2><div id="dMeta" class="meta"></div></div><div class="actions"><button class="btn secondary" id="edit">Bewerken</button><button class="btn" id="report">Rapport downloaden</button><button class="btn danger" id="remove">Verwijderen</button></div></div><p id="dSummary" class="muted"></p><div class="section-title"><h3>Bevindingen</h3></div><div class="field"><label for="facts">Bevestigde feiten</label><textarea id="facts"></textarea></div><div class="field"><label for="leads">Onbevestigde aanwijzingen</label><textarea id="leads"></textarea></div><div class="field"><label for="unknowns">Onbekend / nog te onderzoeken</label><textarea id="unknowns"></textarea></div><div class="section-title"><h3>Bronnenregister</h3></div><div class="field"><label for="sourceTitle">Naam bron</label><input id="sourceTitle"></div><div class="field"><label for="sourceUrl">URL</label><input id="sourceUrl" type="url" placeholder="https://…"></div><div class="grid"><div class="field"><label for="sourceDate">Datum</label><input id="sourceDate" type="date"></div><div class="field"><label for="reliability">Verificatie</label><select id="reliability"><option>Niet beoordeeld</option><option>Officiële bron</option><option>Onafhankelijk bevestigd</option><option>Onbevestigd</option></select></div></div><button class="btn" id="addSource">Bron toevoegen</button><div id="sources"></div><div class="section-title"><h3>Onderzoekslogboek</h3></div><div class="field"><label for="log">Nieuwe notitie</label><textarea id="log"></textarea></div><button class="btn" id="addLog">Notitie toevoegen</button><button class="btn secondary" id="saveNotes">Notities bewaren</button><div id="logs"></div><div class="status" id="detailStatus"></div></div>
+</section></main><footer>RAVEN 0.8.1 · Lokale demonstratie · Geen live databank, verborgen tracking of beveiligde cloudopslag.</footer>
 <script>
-(() => {
- const KEY='raven_cases_v07';
- const $=id=>document.getElementById(id);
- let cases=[], activeId=null;
- const today=()=>new Date().toISOString().slice(0,10);
- const uid=()=> 'rvn-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
- const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function load(){
-  try{const raw=localStorage.getItem(KEY);cases=raw?JSON.parse(raw):[];if(!Array.isArray(cases))cases=[];}
-  catch(e){cases=[];$('saveStatus').textContent='Opslag kon niet gelezen worden. Exporteer eerst een reservekopie als je die nog hebt.';}
-  cases=cases.map(c=>({...c, id:c.id||uid(), sources:Array.isArray(c.sources)?c.sources:[], logs:Array.isArray(c.logs)?c.logs:[], facts:c.facts||'',leads:c.leads||'',unknowns:c.unknowns||''}));
- }
- function persist(){try{localStorage.setItem(KEY,JSON.stringify(cases));return true;}catch(e){alert('Bewaren is mislukt. Mogelijk is de browseropslag vol. Exporteer je gegevens.');return false;}}
- function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('personal').classList.toggle('hidden',tab!=='personal');$('investigator').classList.toggle('hidden',tab!=='investigator');}
- document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
- function resetForm(){ $('caseForm').reset();$('caseId').value='';$('caseDate').value=today();$('formMode').textContent='Nieuw dossier';$('formTitle').textContent='Dossier registreren';$('saveBtn').textContent='Dossier bewaren';$('cancelEdit').classList.add('hidden');}
- function render(){
-  const q=$('searchCases').value.toLowerCase().trim(), status=$('filterStatus').value, sort=$('sortCases').value;
-  let list=cases.filter(c=>(!status||c.status===status)&&(!q||[c.name,c.type,c.summary].join(' ').toLowerCase().includes(q)));
-  list.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'nl'):sort==='created'?(b.created||'').localeCompare(a.created||''):(b.updated||'').localeCompare(a.updated||''));
-  $('caseCount').textContent=cases.length+' dossier'+(cases.length===1?'':'s');
-  if(!list.length){$('caseList').innerHTML='<div class="empty" style="grid-column:1/-1">'+(cases.length?'Geen dossiers gevonden voor deze zoekopdracht.':'Nog geen dossiers. Maak hierboven je eerste dossier aan.')+'</div>';return;}
-  $('caseList').innerHTML=list.map(c=>`<article class="case"><h3>${safe(c.name)}</h3><div class="meta"><span>${safe(c.type||'Ander onderzoek')}</span><span>·</span><span>${safe(c.date||'Geen datum')}</span></div><p class="small muted">${safe((c.summary||'Geen omschrijving').slice(0,145))}${(c.summary||'').length>145?'…':''}</p><div class="meta"><span class="pill ${c.status==='Afgerond'?'closed':c.status==='Wacht op verificatie'?'open':''}">${safe(c.status||'In behandeling')}</span><span>${(c.sources||[]).length} bronnen</span><span>${(c.logs||[]).length} notities</span></div><div class="actions"><button class="btn" data-open="${safe(c.id)}">Open dossier</button><button class="btn secondary" data-edit="${safe(c.id)}">Bewerken</button></div></article>`).join('');
-  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
-  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editCase(b.dataset.edit));
- }
- function formData(){return {name:$('caseName').value.trim(),type:$('caseType').value,status:$('caseStatus').value,date:$('caseDate').value,summary:$('caseSummary').value.trim()};}
- $('caseForm').addEventListener('submit',e=>{e.preventDefault();const d=formData();if(!d.name)return;let id=$('caseId').value, now=new Date().toISOString();if(id){let c=cases.find(x=>x.id===id);if(!c)return;Object.assign(c,d,{updated:now});}else{cases.unshift({...d,id:uid(),created:now,updated:now,facts:'',leads:'',unknowns:'',sources:[],logs:[]});}if(persist()){render();resetForm();$('saveStatus').textContent='Dossier bewaard op dit toestel.';}});
- $('cancelEdit').onclick=resetForm;
- function editCase(id){const c=cases.find(x=>x.id===id);if(!c)return;switchTab('investigator');$('caseId').value=c.id;$('caseName').value=c.name;$('caseType').value=c.type;$('caseStatus').value=c.status;$('caseDate').value=c.date||'';$('caseSummary').value=c.summary||'';$('formMode').textContent='Dossier aanpassen';$('formTitle').textContent='Gegevens wijzigen';$('saveBtn').textContent='Wijzigingen bewaren';$('cancelEdit').classList.remove('hidden');$('editorPanel').scrollIntoView({behavior:'smooth',block:'start'});}
- function openDetail(id){const c=cases.find(x=>x.id===id);if(!c)return;activeId=id;$('detailPanel').classList.remove('hidden');$('detailName').textContent=c.name;$('detailMeta').innerHTML=`<span>${safe(c.type)}</span><span>·</span><span>${safe(c.status)}</span><span>·</span><span>Gestart: ${safe(c.date||'onbekend')}</span>`;$('detailSummary').textContent=c.summary||'Geen omschrijving toegevoegd.';$('facts').value=c.facts||'';$('leads').value=c.leads||'';$('unknowns').value=c.unknowns||'';$('detailStatus').textContent='';renderSources(c);renderLogs(c);$('detailPanel').scrollIntoView({behavior:'smooth',block:'start'});}
- function renderSources(c){$('sourceList').innerHTML=c.sources.length?c.sources.map((s,i)=>`<div class="case" style="margin:8px 0"><b>${safe(s.title||'Bron zonder titel')}</b><div class="small muted">${safe(s.date||'Geen datum')} · ${safe(s.reliability||'Niet beoordeeld')}</div>${s.url?`<div class="small"><a href="${safe(s.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);overflow-wrap:anywhere">${safe(s.url)}</a></div>`:''}<div class="actions"><button class="btn danger" data-delsource="${i}">Bron verwijderen</button></div></div>`).join():'<p class="muted small">Nog geen bronnen toegevoegd.</p>';document.querySelectorAll('[data-delsource]').forEach(b=>b.onclick=()=>{const c=current();if(!c)return;c.sources.splice(Number(b.dataset.delsource),1);saveCurrent();renderSources(c);});}
- function renderLogs(c){$('logList').innerHTML=c.logs.length?[...c.logs].reverse().map(l=>`<div class="case" style="margin:8px 0"><div class="small muted">${safe(new Date(l.at).toLocaleString('nl-BE'))}</div><div>${safe(l.text)}</div></div>`).join(''):'<p class="muted small">Nog geen logboeknotities.</p>';}
- function current(){return cases.find(c=>c.id===activeId);}
- function saveCurrent(){const c=current();if(!c)return false;c.facts=$('facts').value;c.leads=$('leads').value;c.unknowns=$('unknowns').value;c.updated=new Date().toISOString();const ok=persist();if(ok){render();$('detailStatus').textContent='Dossiernotities bewaard.';}return ok;}
- $('saveDetails').onclick=saveCurrent;
- $('addSource').onclick=()=>{const c=current();if(!c){alert('Open eerst een dossier.');return;}const title=$('sourceTitle').value.trim(),url=$('sourceUrl').value.trim();if(!title&&!url){alert('Vul minstens een bronnaam of URL in.');return;}if(url){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0;}catch(e){alert('Vul een geldige http- of https-URL in.');return;}}c.sources.push({title,url,date:$('sourceDate').value||today(),reliability:$('sourceReliability').value});$('sourceTitle').value='';$('sourceUrl').value='';$('sourceDate').value='';saveCurrent();renderSources(c);};
- $('addLog').onclick=()=>{const c=current(),t=$('logEntry').value.trim();if(!c){alert('Open eerst een dossier.');return;}if(!t){alert('Schrijf eerst een notitie.');return;}c.logs.push({text:t,at:new Date().toISOString()});$('logEntry').value='';saveCurrent();renderLogs(c);};
- $('editCase').onclick=()=>{if(activeId)editCase(activeId);};
- $('deleteCase').onclick=()=>{const c=current();if(!c)return;if(!confirm('Dit dossier definitief verwijderen uit deze browser? Maak eventueel eerst een reservekopie.'))return;cases=cases.filter(x=>x.id!==activeId);activeId=null;persist();$('detailPanel').classList.add('hidden');render();};
- function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
- $('exportAll').onclick=()=>download('raven-reservekopie-'+today()+'.json',JSON.stringify({app:'RAVEN Smart Locator',version:'0.8',exportedAt:new Date().toISOString(),cases},null,2),'application/json');
- $('importBtn').onclick=()=>$('importFile').click();
- $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.cases;if(!Array.isArray(incoming))throw new Error('Geen geldige dossierlijst');if(!confirm('Importeer '+incoming.length+' dossiers? Bestaande dossiers met hetzelfde ID worden bijgewerkt.'))return;const map=new Map(cases.map(c=>[c.id,c]));incoming.forEach(raw=>{if(!raw||typeof raw!=='object')return;const c={...raw,id:raw.id||uid
+(function(){
+const KEY='raven_cases_v07', $=id=>document.getElementById(id);let records=[],active=null;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),today=()=>new Date().toISOString().slice(0,10),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(records));return true}catch(e){alert('Opslaan mislukt: browseropslag niet beschikbaar of vol.');return false}}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'[]');records=Array.isArray(x)?x:[]}catch(e){records=[]}}
+function notify(msg,bad=false){$('saveStatus').textContent=msg;$('saveStatus').className='status'+(bad?' bad':'')}
+function reset(){['name','summary'].forEach(x=>$(x).value='');$('type').selectedIndex=0;$('status').selectedIndex=0;$('date').value=today();$('mode').textContent='NIEUW DOSSIER';$('formHeading').textContent='Dossier registreren';$('save').textContent='Dossier bewaren';$('cancel').classList.add('hidden');$('save').dataset.id=''}
+function saveRecord(){let title=$('name').value.trim();if(!title){notify('Vul eerst een dossiertitel in.',true);$('name').focus();return}let id=$('save').dataset.id,now=new Date().toISOString(),data={name:title,type:$('type').value,status:$('status').value,date:$('date').value,summary:$('summary').value.trim()};if(id){let old=records.find(x=>x.id===id);if(!old){notify('Dossier niet gevonden. Vernieuw de pagina.',true);return}Object.assign(old,data,{updated:now})}else records.unshift({...data,id:uid(),created:now,updated:now,facts:'',leads:'',unknowns:'',sources:[],logs:[]});if(persist()){notify('✓ Dossier succesvol bewaard op dit toestel.');reset();render()}}
+$('save').addEventListener('click',saveRecord);$('cancel').onclick=reset;
+function render(){let q=$('search').value.toLowerCase(),st=$('filter').value,arr=records.filter(c=>(!st||c.status===st)&&(!q||[c.name,c.type,c.summary].join(' ').toLowerCase().includes(q)));$('count').textContent=records.length+' dossiers';$('list').innerHTML=arr.length?arr.map(c=>`<article class="case"><h3>${esc(c.name)}</h3><div class="meta">${esc(c.type)} · ${esc(c.date||'Geen datum')}</div><p class="small muted">${esc(c.summary||'Geen omschrijving')}</p><span class="pill">${esc(c.status)}</span><div class="actions"><button class="btn" data-open="${esc(c.id)}">Open dossier</button><button class="btn secondary" data-edit="${esc(c.id)}">Bewerken</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">'+(records.length?'Geen resultaten.':'Nog geen dossiers geregistreerd.')+'</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit))}
+function edit(id){let c=records.find(x=>x.id===id);if(!c)return;$('save').dataset.id=id;$('name').value=c.name;$('type').value=c.type;$('status').value=c.status;$('date').value=c.date||'';$('summary').value=c.summary||'';$('mode').textContent='DOSSIER AANPASSEN';$('formHeading').textContent='Gegevens wijzigen';$('save').textContent='Wijzigingen bewaren';$('cancel').classList.remove('hidden');$('editor').scrollIntoView({behavior:'smooth'})}
+function current(){return records.find(c=>c.id===active)}
+function open(id){let c=records.find(x=>x.id===id);if(!c)return;active=id;$('detail').classList.remove('hidden');$('dName').textContent=c.name;$('dMeta').textContent=c.type+' · '+c.status+' · '+(c.date||'Geen datum');$('dSummary').textContent=c.summary||'';$('facts').value=c.facts||'';$('leads').value=c.leads||'';$('unknowns').value=c.unknowns||'';renderSources();renderLogs();$('detail').scrollIntoView({behavior:'smooth'})}
+function saveNotes(){let c=current();if(!c)return;c.facts=$('facts').value;c.leads=$('leads').value;c.unknowns=$('unknowns').value;c.updated=new Date().toISOString();if(persist()){$('detailStatus').textContent='Notities bewaard.';render()}}
+function renderSources(){let c=current();$('sources').innerHTML=c&&c.sources.length?c.sources.map((s,i)=>`<div class="case"><b>${esc(s.title)}</b><div class="small muted">${esc(s.url)} · ${esc(s.date)} · ${esc(s.reliability)}</div><button class="btn danger" data-del-source="${i}">Verwijderen</button></div>`).join(''):'<p class="small muted">Nog geen bronnen.</p>';document.querySelectorAll('[data-del-source]').forEach(b=>b.onclick=()=>{current().sources.splice(+b.dataset.delSource,1);saveNotes();renderSources()})}
+function renderLogs(){let c=current();$('logs').innerHTML=c&&c.logs.length?[...c.logs].reverse().map(l=>`<div class="case"><div class="small muted">${new Date(l.at).toLocaleString('nl-BE')}</div>${esc(l.text)}</div>`).join(''):'<p class="small muted">Nog geen notities.</p>'}
+$('saveNotes').onclick=saveNotes;$('addSource').onclick=()=>{let c=current(),url=$('sourceUrl').value.trim(),title=$('sourceTitle').value.trim();if(!c)return;if(!title&&!url){alert('Vul een bronnaam of URL in.');return}if(url&&!/^https?:\/\//i.test(url)){alert('Gebruik een URL die begint met https:// of http://');return}c.sources.push({title,url,date:$('sourceDate').value||today(),reliability:$('reliability').value});$('sourceTitle').value='';$('sourceUrl').value='';saveNotes();renderSources()};$('addLog').onclick=()=>{let c=current(),v=$('log').value.trim();if(!c||!v)return;c.logs.push({text:v,at:new Date().toISOString()});$('log').value='';saveNotes();renderLogs()};
+$('edit').onclick=()=>active&&edit(active);$('remove').onclick=()=>{if(!current()||!confirm('Dossier verwijderen?'))return;records=records.filter(c=>c.id!==active);active=null;persist();$('detail').classList.add('hidden');render()};
+function download(name,txt,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+$('backup').onclick=()=>download('raven-backup-'+today()+'.json',JSON.stringify({version:'0.8.1',cases:records},null,2),'application/json');$('chooseImport').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let j=JSON.parse(await e.target.files[0].text()),arr=Array.isArray(j)?j:j.cases;if(!Array.isArray(arr))throw Error('Ongeldig bestand');arr.forEach(c=>{if(c&&typeof c==='object'){c.id=c.id||uid();let i=records.findIndex(x=>x.id===c.id);if(i<0)records.push(c);else records[i]=c}});persist();render();alert('Reservekopie geïmporteerd.')}catch(err){alert('Import mislukt: '+err.message)}e.target.value=''};
+$('report').onclick=()=>{let c=current();if(!c)return;let txt=`RAVEN ONDERZOEKSRAPPORT\nDossier: ${c.name}\nType: ${c.type}\nStatus: ${c.status}\nOmschrijving: ${c.summary||'-'}\n\nBEVESTIGDE FEITEN\n${c.facts||'-'}\n\nONBEVESTIGDE AANWIJZINGEN\n${c.leads||'-'}\n\nONBEKEND\n${c.unknowns||'-'}\n\nBRONNEN\n${(c.sources||[]).map(s=>`${s.title} | ${s.url} | ${s.date} | ${s.reliability}`).join('\n')||'-'}\n\nLOGBOEK\n${(c.logs||[]).map(l=>l.at+' '+l.text).join('\n')||'-'}\n\nGegenereerd ${new Date().toLocaleString('nl-BE')}\nControleer alle bevindingen en bronnen.`;download('raven-rapport.txt',txt,'text/plain;charset=utf-8')};
+$('search').oninput=render;$('filter').onchange=render;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{let t=b.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('personal').classList.toggle('hidden',t!=='personal');$('investigator').classList.toggle('hidden',t!=='investigator')});
+$('locate').onclick=()=>{if(!navigator.geolocation){$('locOut').textContent='GPS niet ondersteund.';return}navigator.geolocation.getCurrentPosition(p=>$('locOut').textContent=`${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)} (±${Math.round(p.coords.accuracy)} m)`,e=>$('locOut').textContent='Locatie niet beschikbaar: '+e.message)};
+load();$('date').value=today();render();
+})();
+</script></body></html>
