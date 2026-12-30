@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAVEN Smart Locator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d12;color:#e8edf5;font-family:Arial,sans-serif}
+header{padding:28px 20px;background:#111923;border-bottom:1px solid #263746}
+h1{color:#39d5c5;letter-spacing:3px;margin:0}
+header p{color:#9baaba}
+nav{display:flex;gap:10px;padding:15px}
+button{background:#182631;color:white;border:1px solid #39bfb5;padding:13px;border-radius:9px;font-size:15px}
+button.active{background:#087e78}
+main{padding:15px}
+.panel{background:#111923;border:1px solid #263746;border-radius:14px;padding:20px;margin-bottom:16px}
+h2{color:#39d5c5}
+input{width:100%;padding:14px;margin:8px 0;background:#080e14;color:white;border:1px solid #40505e;border-radius:8px}
+.action{width:100%;margin-top:10px;background:#087e78}
+.note{color:#91a0ad;font-size:13px;line-height:1.5}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>🐦‍⬛ RAVEN</h1>
+<p>SMART LOCATOR · VERSION 0.6</p>
+</header>
+<nav>
+<button class="active" onclick="show('personal',this)">PERSONAL</button>
+<button onclick="show('investigator',this)">INVESTIGATOR</button>
+</nav>
+<main>
+<section id="personal">
+<div class="panel">
+<h2>Personal Safety</h2>
+<p>Jouw veiligheid. Jouw contacten. Jouw keuze.</p>
+<button class="action" onclick="alert('Locatievoorziening wordt later gekoppeld.')">Mijn locatie</button>
+<button class="action" onclick="alert('SOS-functie wordt later veilig gekoppeld.')">SOS</button>
+</div>
+<div class="panel">
+<h2>Contact toevoegen</h2>
+<input placeholder="Naam contact">
+<input placeholder="Telefoonnummer of RAVEN-code">
+<button class="action" onclick="alert('Uitnodigingen worden later gekoppeld.')">Uitnodiging voorbereiden</button>
+<p class="note">Locatie delen gebeurt uitsluitend met toestemming.</p>
+</div>
+</section>
+<section id="investigator" class="hidden">
+<div class="panel">
+<h2>Investigator Workspace</h2>
+<p>Onderzoek met publiek toegankelijke bronnen.</p>
+<input placeholder="Telefoonnummer of zoekterm">
+<button class="action" onclick="alert('Publieke zoekbronnen worden later gekoppeld.')">Onderzoek starten</button>
+</div>
+<div class="panel">
+<h2>Onderzoeksdossier</h2>
+<input placeholder="Naam van het dossier">
+<button class="action" onclick="alert('Dossierbeheer wordt later gekoppeld.')">Nieuw dossier</button>
+<p class="note">Feiten, aanwijzingen en onbekende informatie worden apart bijgehouden.</p>
+</div>
+</section>
+</main>
+<script>
+function show(id,btn){
+document.getElementById('personal').classList.add('hidden');
+document.getElementById('investigator').classList.add('hidden');
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+</script>
+</body>
+</html>
